@@ -1,0 +1,146 @@
+:root {
+  --bg-dark: #0f0f0f;
+  --card-bg: #1e1e1e;
+  --text-main: #ffffff;
+  --text-dim: #aaaaaa;
+  --accent-red: #ff0000;
+  --radius: 12px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.app-container {
+  padding-bottom: 50px;
+}
+
+/* Navbar Styling */
+.navbar {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  background-color: var(--bg-dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.play-icon {
+  background-color: var(--accent-red);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.logo h1 {
+  font-size: 1.2rem;
+  letter-spacing: -1px;
+}
+
+/* Grid Layout */
+.content {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* Card Styling & Animations */
+.video-card {
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInCard 0.5s forwards ease-out;
+  animation-delay: var(--delay);
+}
+
+@keyframes fadeInCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.thumbnail-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 16 / 9;
+  background: #2a2a2a; /* Loader placeholder color */
+}
+
+.thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.video-card:hover .thumbnail {
+  transform: scale(1.05);
+  border-radius: 0px; /* Slight "expansion" feel */
+}
+
+.video-info {
+  margin-top: 12px;
+  padding: 0 4px;
+}
+
+.video-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 6px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Truncate title after 2 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.video-description {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* Hide long description */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.video-stats {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+.dot {
+  margin: 0 6px;
+  font-size: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
